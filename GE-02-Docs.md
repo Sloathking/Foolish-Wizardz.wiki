@@ -42,12 +42,12 @@ Instructions for creating and activating virtual environment.
 Installation of Django with specific version.
 Setting up directory structure.
 <details>
-  <summary>Click me</summary>
-  # Virtual env setup
- Virtual env's are used for isolation and portability of your code. Attempting to contain all dependencies in their own little bubble. This does not always work in practice and a docker container is preferable, but with that slight note aside, the setup is simple.
-1) ```py -3 -m venv djvenv``` 
-2) ```source djvenv/Scripts/activate```  (or for unix ```source djvenv/bin/activate```)  
-That's it. now the venv container is setup and you can work with it. Run deactivate to get out of it. Any packages installed via pip will go into this subdomain of python that you have created.
+  <summary>See More</summary>
+  # Virtual env setup  
+ Virtual env's are used for isolation and portability of your code. Attempting to contain all dependencies in their own little bubble. This does not always work in practice and a docker container is preferable, but with that slight note aside, the setup is simple.  <br>
+1) ```py -3 -m venv djvenv```  <br>
+2) ```source djvenv/Scripts/activate```  (or for unix ```source djvenv/bin/activate```)   <br>
+That's it. now the venv container is setup and you can work with it. Run deactivate to get out of it. Any packages installed via pip will go into this subdomain of python that you have created.  <br>
 </details>
 
 ## Manage project in VS Code
@@ -61,6 +61,13 @@ Managing project files.
 Initialization of local repository.
 Linking to remote GitHub repo.
 Pushing local changes to GitHub.
+
+```bash
+git checkout 'sprint01'
+git add .
+git commit -m 'commit message'
+git push -set-upstream origin sprint01
+```
 
 ## Creating a GitHub repo on the website
 
