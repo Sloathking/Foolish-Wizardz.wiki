@@ -61,6 +61,7 @@ Managing project files.
 Initialization of local repository.
 Linking to remote GitHub repo.
 Pushing local changes to GitHub.
+See [Github Setup](https://github.com/Sloathking/Foolish-Wizardz/wiki/Git-&-Github-Setup)
 
 ```bash
 git checkout 'sprint01'
