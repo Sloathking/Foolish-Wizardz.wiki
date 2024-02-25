@@ -9,6 +9,15 @@ source  <venv name>/Scripts/activate
 ./manage.py runserver
 ```
 
+## migrate database
+```bash
+py -3 manage.py makemigrations
+```
+then
+```
+py -3 manage.py migrate
+```
+
 ## create venv
 ```bash
 py -3 -m venv djvenv
