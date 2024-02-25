@@ -1,6 +1,6 @@
 # Technical Documentation
 
-**Authors:** Joshua E, Ryan M, Brett W, Mattie
+**Authors:** Joshua E (2.1 & 2.2), Ryan M (2.5), Brett W (2.6), Mattie (2.3 & 2.4)
 
 ## Table of Contents
 
