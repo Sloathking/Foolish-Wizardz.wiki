@@ -38,3 +38,9 @@ for model in models:
             admin.site.register(model)
 ```
 This is a simple script to register all models into your admin site
+
+## Additional notes. 
+If the above did not work or you cannot load the page please ensure you have the admin site registered in your urls:
+![image](https://github.com/Sloathking/Foolish-Wizardz/assets/66142165/9f29cca3-fa9e-4e25-b5f1-095e7f0aae5a)
+![image](https://github.com/Sloathking/Foolish-Wizardz/assets/66142165/f72f5113-73e0-43a9-8d1c-aff936a6b62a)
+
