@@ -1,3 +1,3 @@
 # Key takeaways:
-[Django Models](https://github.com/Sloathking/Foolish-Wizardz/wiki/Django-Models)
-[SQl Relationships In Django](https://github.com/Sloathking/Foolish-Wizardz/wiki/Django-Model-Relationships)
+1) [Django Models](https://github.com/Sloathking/Foolish-Wizardz/wiki/Django-Models)  
+2) [SQl Relationships In Django](https://github.com/Sloathking/Foolish-Wizardz/wiki/Django-Model-Relationships)  
