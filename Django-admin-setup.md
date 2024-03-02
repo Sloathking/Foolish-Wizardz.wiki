@@ -20,4 +20,13 @@ Launch the server and append "/admin/" to your login domain:
 e.g., http://127.0.0.1:8000/admin/. You should see the login screen:  
 ![image](https://github.com/Sloathking/Foolish-Wizardz/assets/66142165/e598d0a0-27a5-4496-b75e-7ef871991e20)
 
+## Step 3
+Allow editing of the site.  
+Create a file, admin.py in the app's folder. and copy this code into it.  
+```py
+from django.contrib import admin
 
+from .models import Question
+
+admin.site.register(Question)
+```
