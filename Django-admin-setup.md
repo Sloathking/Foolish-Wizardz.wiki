@@ -23,10 +23,16 @@ e.g., http://127.0.0.1:8000/admin/. You should see the login screen:
 ## Step 3
 Allow editing of the site.  
 Create a file, admin.py in the app's folder. and copy this code into it.  
+
 ```py
 from django.contrib import admin
 
-from .models import Question
+from django.apps import apps
 
-admin.site.register(Question)
+
+models = apps.get_models()
+
+for model in models:
+    admin.site.register(model)
 ```
+This is a simple script to register all models into your admin site
