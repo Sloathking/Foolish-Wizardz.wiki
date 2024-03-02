@@ -3,7 +3,7 @@ By Josh E
 
 There are three types of relationships with models in Django: **One-To-One**, **One-To-Many**, **Many-To-Many**. 
 
-## One-To-One
+## One-To-One ([Django Docs](https://docs.djangoproject.com/en/5.0/topics/db/examples/one_to_one/))
 In One-to-One relationship, one record of the first table will be linked to zero or one record of another table. For example, each employee in the ```Employee``` table will have a corresponding row in ```EmployeeDetails``` table that stores the current passport details for that particular employee. So, each employee will have zero or one record in the ```EmployeeDetails``` table. This is called zero or one-to-one relationship.
 ![](https://www.tutorialsteacher.com/Content/images/sqlserver/tables-relations5.png)
 
