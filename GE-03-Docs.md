@@ -1,3 +1,46 @@
+## GE 03 Main Docs
+#### Author Mattie
+#### Related assignments: GE03
+
 # Key takeaways:
 1) [Django Models](https://github.com/Sloathking/Foolish-Wizardz/wiki/Django-Models)  
 2) [SQl Relationships In Django](https://github.com/Sloathking/Foolish-Wizardz/wiki/Django-Model-Relationships)  
+
+<details>
+  <summary>Summery of Notes for this sprint</summary>
+  <div class="markdown prose w-full break-words dark:prose-invert dark"><h2>Summary: Django Models and Database Concepts</h2><h3>Active Record Pattern and Object Relational Mapping (ORM)</h3><p>In Django, the Active Record Pattern and Object Relational Mapping (ORM) play a crucial role in simplifying database interactions for developers.</p><h4>Active Record Pattern:</h4><p>The Active Record Pattern is a design pattern where each database table is represented by a corresponding class in the application code. In Django, these classes are called models. Each model class encapsulates both data and behavior related to a specific table in the database.</p><pre><div class="dark bg-gray-950 rounded-md"><div class="flex items-center relative text-token-text-secondary bg-token-main-surface-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>python</span><span class="" data-state="closed"><button class="flex gap-1 items-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4C10.8954 4 10 4.89543 10 6H14C14 4.89543 13.1046 4 12 4ZM8.53513 4C9.22675 2.8044 10.5194 2 12 2C13.4806 2 14.7733 2.8044 15.4649 4H17C18.6569 4 20 5.34315 20 7V19C20 20.6569 18.6569 22 17 22H7C5.34315 22 4 20.6569 4 19V7C4 5.34315 5.34315 4 7 4H8.53513ZM8 6H7C6.44772 6 6 6.44772 6 7V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V7C18 6.44772 17.5523 6 17 6H16C16 7.10457 15.1046 8 14 8H10C8.89543 8 8 7.10457 8 6Z" fill="currentColor"></path></svg>Copy code</button></span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-python"><span class="hljs-keyword">from</span> django.db <span class="hljs-keyword">import</span> models
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Student</span>(models.Model):
+    name = models.CharField(max_length=<span class="hljs-number">100</span>)
+    age = models.IntegerField()
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Portfolio</span>(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    title = models.CharField(max_length=<span class="hljs-number">200</span>)
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Project</span>(models.Model):
+    portfolio = models.ForeignKey(Portfolio, on_delete=models.CASCADE)
+    name = models.CharField(max_length=<span class="hljs-number">100</span>)
+</code></div></div></pre><p>In this example, we have three models: Student, Portfolio, and Project. Each model represents a table in the database, and instances of these classes represent individual records in their respective tables.</p><h4>Object Relational Mapping (ORM):</h4><p>Django's ORM provides a powerful abstraction layer over the database, allowing developers to interact with the database using Python objects instead of writing raw SQL queries. The ORM handles tasks such as querying, inserting, updating, and deleting records from the database, making it easier for developers to work with data.</p><pre><div class="dark bg-gray-950 rounded-md"><div class="flex items-center relative text-token-text-secondary bg-token-main-surface-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>python</span><span class="" data-state="closed"><button class="flex gap-1 items-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4C10.8954 4 10 4.89543 10 6H14C14 4.89543 13.1046 4 12 4ZM8.53513 4C9.22675 2.8044 10.5194 2 12 2C13.4806 2 14.7733 2.8044 15.4649 4H17C18.6569 4 20 5.34315 20 7V19C20 20.6569 18.6569 22 17 22H7C5.34315 22 4 20.6569 4 19V7C4 5.34315 5.34315 4 7 4H8.53513ZM8 6H7C6.44772 6 6 6.44772 6 7V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V7C18 6.44772 17.5523 6 17 6H16C16 7.10457 15.1046 8 14 8H10C8.89543 8 8 7.10457 8 6Z" fill="currentColor"></path></svg>Copy code</button></span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-python"><span class="hljs-comment"># Querying all project objects</span>
+all_projects = Project.objects.<span class="hljs-built_in">all</span>()
+
+<span class="hljs-comment"># Getting the first project and printing its portfolio</span>
+first_project = all_projects.first()
+<span class="hljs-built_in">print</span>(first_project.portfolio)
+</code></div></div></pre><p>In this code snippet, <code>Project.objects.all()</code> queries all project objects from the database, and <code>all_projects.first()</code> retrieves the first project. The ORM translates these operations into appropriate SQL queries behind the scenes.</p><h3>Routes in Admin App:</h3><p>Django's admin app provides a convenient interface for managing data in the database. Routes in the admin app define URLs and corresponding views for performing CRUD (Create, Read, Update, Delete) operations on database records.</p><pre><div class="dark bg-gray-950 rounded-md"><div class="flex items-center relative text-token-text-secondary bg-token-main-surface-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>python</span><span class="" data-state="closed"><button class="flex gap-1 items-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4C10.8954 4 10 4.89543 10 6H14C14 4.89543 13.1046 4 12 4ZM8.53513 4C9.22675 2.8044 10.5194 2 12 2C13.4806 2 14.7733 2.8044 15.4649 4H17C18.6569 4 20 5.34315 20 7V19C20 20.6569 18.6569 22 17 22H7C5.34315 22 4 20.6569 4 19V7C4 5.34315 5.34315 4 7 4H8.53513ZM8 6H7C6.44772 6 6 6.44772 6 7V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V7C18 6.44772 17.5523 6 17 6H16C16 7.10457 15.1046 8 14 8H10C8.89543 8 8 7.10457 8 6Z" fill="currentColor"></path></svg>Copy code</button></span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-python"><span class="hljs-keyword">from</span> django.contrib <span class="hljs-keyword">import</span> admin
+<span class="hljs-keyword">from</span> .models <span class="hljs-keyword">import</span> Student, Portfolio, Project
+
+admin.site.register(Student)
+admin.site.register(Portfolio)
+admin.site.register(Project)
+</code></div></div></pre><p>By registering the models in the admin app, Django automatically generates admin interfaces for managing data. Developers can customize the admin interface by defining <code>ModelAdmin</code> classes.</p><pre><div class="dark bg-gray-950 rounded-md"><div class="flex items-center relative text-token-text-secondary bg-token-main-surface-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md"><span>python</span><span class="" data-state="closed"><button class="flex gap-1 items-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4C10.8954 4 10 4.89543 10 6H14C14 4.89543 13.1046 4 12 4ZM8.53513 4C9.22675 2.8044 10.5194 2 12 2C13.4806 2 14.7733 2.8044 15.4649 4H17C18.6569 4 20 5.34315 20 7V19C20 20.6569 18.6569 22 17 22H7C5.34315 22 4 20.6569 4 19V7C4 5.34315 5.34315 4 7 4H8.53513ZM8 6H7C6.44772 6 6 6.44772 6 7V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V7C18 6.44772 17.5523 6 17 6H16C16 7.10457 15.1046 8 14 8H10C8.89543 8 8 7.10457 8 6Z" fill="currentColor"></path></svg>Copy code</button></span></div><div class="p-4 overflow-y-auto"><code class="!whitespace-pre hljs language-python"><span class="hljs-keyword">from</span> django.contrib <span class="hljs-keyword">import</span> admin
+<span class="hljs-keyword">from</span> .models <span class="hljs-keyword">import</span> Student
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">StudentAdmin</span>(admin.ModelAdmin):
+    list_display = (<span class="hljs-string">'name'</span>, <span class="hljs-string">'age'</span>)
+
+admin.site.register(Student, StudentAdmin)
+</code></div></div></pre><p>In this example, <code>list_display</code> specifies which fields to display in the list view of the Student model in the admin interface.</p><h3>Resources:</h3><ul><li>Django Documentation: <a target="_new">https://docs.djangoproject.com/en/stable/</a></li><li>"Django for Beginners" by William S. Vincent</li><li>"Django Unleashed" by Andrew Pinkham</li></ul><p>This summary provides an overview of key concepts related to Django models and database interactions, including the Active Record Pattern, ORM, and routes in the admin app.</p></div>
+ 
+  
+</details>
