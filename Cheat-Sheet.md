@@ -18,6 +18,15 @@ then
 py -3 manage.py migrate
 ```
 
+## django superuser creation
+```bash
+python manage.py createsuperuser
+```
+If that does not run due to windows being rude use:
+```bash
+winpty python manage.py createsuperuser
+```
+
 ## create venv
 ```bash
 py -3 -m venv djvenv
@@ -57,4 +66,6 @@ git add .
 git commit -m"work description"
 git push
 ```
+
+
 
