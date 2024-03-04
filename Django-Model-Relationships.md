@@ -1,6 +1,11 @@
 # Django Model Relationships
 By Josh E
 
+Quick Resources on model relationships and inheritance
+```
+https://docs.google.com/document/d/1gJ_YCeBDj-pTFdk0GGaB_YFU_5fCsJe9TxH77VuucjI/edit
+```
+
 There are three types of relationships with models in Django: **One-To-One**, **One-To-Many**, **Many-To-Many**. 
 
 ## One-To-One ([Django Docs](https://docs.djangoproject.com/en/5.0/topics/db/examples/one_to_one/))
