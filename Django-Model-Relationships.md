@@ -1,6 +1,6 @@
 # Django Model Relationships
-####By Josh E
-####GE03
+#### Author: By Josh E
+#### Related assignments: GE03
 
 Quick Resources on model relationships and inheritance
 ```
