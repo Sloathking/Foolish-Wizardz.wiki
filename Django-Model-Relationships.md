@@ -1,5 +1,6 @@
 # Django Model Relationships
-By Josh E
+####By Josh E
+####GE03
 
 Quick Resources on model relationships and inheritance
 ```
