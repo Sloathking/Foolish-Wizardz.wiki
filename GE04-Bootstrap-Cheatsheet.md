@@ -3,13 +3,18 @@ Author: Josh E
 ***
 Django is just a giant CCS file with tons of pre-defined styles so that we don't have to create every style we want. To access a bootstrap class, make sure `django-bootstrapX` is installed and then use the `class="style here"` format. 
 ### django-bootstrap5 installation links
-
+Resources:
 [How to add and use Bootstrap5 in django](https://ngangasn.com/how-to-use-bootstrap-5-with-django-the-right-way/?expand_article=1)
 
 [Installation - django-bootstrap5 23.4 documentation](https://django-bootstrap5.readthedocs.io/en/latest/installation.html)
-***
 
-### To activate django in project
+In your virtual env run 
+```BASH
+pip install django-bootstrap5
+```
+Add "django_bootstrap5" to the list of installed apps
+Then to load django into your project...
+
 Include these lines of code in your base HTML template:
 
 ```HTML
