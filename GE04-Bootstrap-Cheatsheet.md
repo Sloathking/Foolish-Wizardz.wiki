@@ -1,6 +1,7 @@
 # Bootstrap Cheatsheet
 Author: Josh E
 ***
+Django is just a giant CCS file with tons of pre-defined styles so that we don't have to create every style we want. To access a bootstrap class, make sure `django-bootstrapX` is installed and then use the `class="style here"` format. 
 ### django-bootstrap5 installation links
 
 [How to add and use Bootstrap5 in django](https://ngangasn.com/how-to-use-bootstrap-5-with-django-the-right-way/?expand_article=1)
