@@ -1,5 +1,5 @@
-# Listing Students with Active Portfolios
-To list students with active portfolios, the following lines may be used in the index function in views.py:
+# Listing Active Portfolios
+To list active portfolios, the following lines may be used in the index function in views.py:
 ![image](https://github.com/Sloathking/Foolish-Wizardz/assets/122593115/b2500fda-c956-4b8b-8370-f85dcf87ae05)
 
 What this is doing is
@@ -15,5 +15,7 @@ Basically, Django is iterating through student_active_portfolios and printing th
 # Listing Projects
 It made sense to list projects on the portfolio-detail page.  To do this, the projects associated with the portfolio must be added to the context in the PortfolioDetailView class, which by default will only get information from the Portfolio model.  The get_context_data method can be used to do this as follows:
 ![image](https://github.com/Sloathking/Foolish-Wizardz/assets/122593115/c78a0b6c-cf14-4102-806c-9d1bd11f82fe)
+
+The second line of the method is doing some kind of magic that gets only Project objects that are associated with the currently viewed Portfolio.  This is incredibly convenient because it prevents having to get every Project in the database and filter through them by portfolio_id.  As such, the methodology to list the projects in portfolio_detail.html is remarkably similar to that used to list each student with an active portfolio.  But, since a Portfolio can exist while not containing a single Project, it is recommended to add an if/else clause that checks if there are any projects before attempting to list them.
 
 Please note that when additional methods are added to a generic DetailView, the template_name field **must **be set manually, as above.  Otherwise, the template **will not be found**!
