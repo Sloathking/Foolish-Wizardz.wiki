@@ -23,6 +23,7 @@ Please note that when additional methods are added to a generic DetailView, the 
 
 # Listing Students
 Listing students follows the same methodology, but is simpler to implement.  The StudentListView class requires a whopping two lines of code, as below:
+
 ![image](https://github.com/Sloathking/Foolish-Wizardz/assets/122593115/e54b2a00-9623-4b5c-a9dc-c7840e582e00)
 
 
