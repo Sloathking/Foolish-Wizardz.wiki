@@ -1,4 +1,5 @@
 
+## Author: Ryan Montgomery
 # Listing Active Portfolios
 To list active portfolios, the following lines may be used in the index function in views.py:
 ![image](https://github.com/Sloathking/Foolish-Wizardz/assets/122593115/b2500fda-c956-4b8b-8370-f85dcf87ae05)
