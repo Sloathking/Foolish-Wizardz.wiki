@@ -19,9 +19,7 @@ Later in this function, a success_message is located, which is what the function
 Also of note is the By.XPATH operator, which can be used to parse the HTML as an XML document, which is possible since HTML can be an implementation of HTML.  This one is especially useful since it allows you to parse the text between HTML tags.  So, if you have a button that cannot be found in any other way, this might come in handy and be more efficient than getting a bunch of elements and iterating through them until you find the right one.
 
 If you have a lot of content on a page, you will need to scroll down to interact with it.  This is true when actually using a website as well as when using Selenium.  The web driver can only see content that is visible in the window.  While a lazy (and admittedly effective) approach is to simply expand the window size, a more elegant solution is to scroll down until a given element (that you're looking to interact with) is visible.  One way to do this is with something like:
-`
-* myElement = browser.find_element(By.<PLACEHOLDER>, "<Placeholder>")
-* self.browser.execute_script("arguments[0].scrollIntoView({behavior: 'instant', block: 'end'})", myElement)
-`
+* `myElement = browser.find_element(By.<PLACEHOLDER>, "<Placeholder>")`
+* `self.browser.execute_script("arguments[0].scrollIntoView({behavior: 'instant', block: 'end'})", myElement)`
 
 This will cause the element to be snapped into view.
