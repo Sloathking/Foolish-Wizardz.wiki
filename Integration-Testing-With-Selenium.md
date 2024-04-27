@@ -1,4 +1,4 @@
-Integration testing in this context uses a web driver to simulate a user interacting with a page at a high rate of speed.  Doing so with a web driver like Selenium yields several challenges there can be duplicate HTML elements in a page.  The IntegrationTestCase class should be started as follows:
+Integration testing in this context uses a web driver to simulate a user interacting with a page at a high rate of speed.  Doing so with a web driver like Selenium yields several challenges since there can be duplicate HTML elements in a page.  The IntegrationTestCase class should be started as follows:
 
 ![image](https://github.com/Sloathking/Foolish-Wizardz/assets/122593115/2ddcec93-5f64-43c2-a7c2-1853d2ec8cbb)
 
