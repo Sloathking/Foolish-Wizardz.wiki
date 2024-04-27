@@ -1,16 +1,20 @@
 Integration testing in this context uses a web driver to simulate a user interacting with a page at a high rate of speed.  Doing so with a web driver like Selenium yields several challenges there can be duplicate HTML elements in a page.  The IntegrationTestCase class should be started as follows:
-`class IntegrationTestCase(TestCase):
+
+`
+class IntegrationTestCase(TestCase):
     def setUp(self):
         self.browser = webdriver.Firefox()
         self.browser.set_window_size(1800, 900)
         self.browser.implicitly_wait(3)
-        self.browser.get('http://127.0.0.1:8000')`
+        self.browser.get('http://127.0.0.1:8000')
+`
 
 What this does is set up the web driver with the designated browser, which is Firefox in this case.  Then, it sets the window size to be larger than default, which reduces time code needed to force Selenium to scroll up or down in order to see elements.  It also sets the implicit wait time to be 3 seconds, meaning that per query of the HTML, it will wait up to 3 seconds before erroring out, in case elements are still being loaded into the page.  Lastly, the web driver navigates to the desired website, which in this case is a web server running locally on port 8000.
 
 The following is an example function which tests the functionality of logging in to add an event.
 
-`    def test_add_event(self):
+`
+        def test_add_event(self):
         self.browser.find_element(By.LINK_TEXT, "Login").click()
         self.browser.find_element(By.NAME, "username").send_keys("Monty")
         self.browser.find_element(By.NAME, "password").send_keys("[Password]" + Keys.RETURN)
@@ -26,7 +30,8 @@ The following is an example function which tests the functionality of logging in
         self.browser.find_element(By.NAME, "Submit").click()
         success_message = self.browser.find_element(By.CLASS_NAME, 'text-success')
         self.assertEqual(success_message.text, 'Event successfully created')
-        self.browser.quit()`
+        self.browser.quit()
+`
 
 The find_element() method is very powerful in conjunction with the By operator, which allows searching for information via link text, element names, classes, and much more.
 
