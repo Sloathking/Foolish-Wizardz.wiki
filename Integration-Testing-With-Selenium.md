@@ -20,8 +20,8 @@ Also of note is the By.XPATH operator, which can be used to parse the HTML as an
 
 If you have a lot of content on a page, you will need to scroll down to interact with it.  This is true when actually using a website as well as when using Selenium.  The web driver can only see content that is visible in the window.  While a lazy (and admittedly effective) approach is to simply expand the window size, a more elegant solution is to scroll down until a given element (that you're looking to interact with) is visible.  One way to do this is with something like:
 `
-myElement = browser.find_element(By.<PLACEHOLDER>, "<Placeholder>")
-self.browser.execute_script("arguments[0].scrollIntoView({behavior: 'instant', block: 'end'})", myElement)
+* myElement = browser.find_element(By.<PLACEHOLDER>, "<Placeholder>")
+* self.browser.execute_script("arguments[0].scrollIntoView({behavior: 'instant', block: 'end'})", myElement)
 `
 
 This will cause the element to be snapped into view.
